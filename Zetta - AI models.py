@@ -91,7 +91,7 @@ class AIModule(loader.Module):
     """
 🧠 Модуль Zetta - AI Models
 >> Часть экосистемы Zetta - AI models <<
-🌒 Version: 14.0 | fastZetta Beta 2 | New models
+🌒 Version: 14.1 | fastZetta Beta 2 | Fix API
 Основанно на базе инструментов API - @OnlySq
 
 📍Описание:
@@ -403,7 +403,7 @@ FastZetta:
 
     async def send_request_to_api(self, message, instructions, request_text, model="gpt-4o-mini", history_list=None):
         """Отправляет запрос к API и возвращает ответ. Может использовать историю."""
-        api_url = "http://195.62.49.61:5001/OnlySq-Zetta/v1/models" if self.provider == "OnlySq-Zetta" else "https://api.vysssotsky.ru/"
+        api_url = "http://zetta.onlysq.ru:34010/OnlySq-Zetta/v1/models" if self.provider == "OnlySq-Zetta" else "https://api.vysssotsky.ru/"
 
         if self.provider == 'devj':
             # Логика для devj не менялась, так как запрос не затрагивал его
@@ -976,7 +976,7 @@ FastZetta:
         """
         Обрабатывает запрос к API для улучшения запроса.
         """
-        api_url = "http://195.62.49.61:5001/OnlySq-Zetta/v1/models"
+        api_url = "http://zetta.onlysq.ru:34010/OnlySq-Zetta/v1/models"
         chat_id = str(message.chat_id)
 
         system_prompt = (
