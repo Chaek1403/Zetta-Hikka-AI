@@ -1,4 +1,4 @@
- meta developer: @hikkagpt
+# meta developer: @hikkagpt
 import json
 import logging
 import aiohttp
@@ -91,7 +91,7 @@ class AIModule(loader.Module):
     """
 🧠 Модуль Zetta - AI Models
 >> Часть экосистемы Zetta - AI models <<
-🌒 Version: 14.2 | fastZetta Beta 2 | Fix code send and fix SELECT MODEL.
+🌒 Version: 14.2 | fastZetta Beta 2 | Fix code send and fix SELECT MODEL
 Основанно на базе инструментов API - @OnlySq
 
 📍Описание:
