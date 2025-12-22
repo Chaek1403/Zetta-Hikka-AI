@@ -1,4 +1,4 @@
-# meta developer: @hikkagpt
+ meta developer: @hikkagpt
 import json
 import logging
 import aiohttp
@@ -91,7 +91,7 @@ class AIModule(loader.Module):
     """
 🧠 Модуль Zetta - AI Models
 >> Часть экосистемы Zetta - AI models <<
-🌒 Version: 14.1 | fastZetta Beta 2 | Fix API
+🌒 Version: 14.2 | fastZetta Beta 2 | Fix code send and fix SELECT MODEL.
 Основанно на базе инструментов API - @OnlySq
 
 📍Описание:
@@ -431,7 +431,7 @@ FastZetta:
                 messages_for_payload = [{"role": "user", "content": content}]
             
             payload = {
-                "model": 'gemini-2.5-flash',
+                "model": model,
                 "request": {"messages": messages_for_payload}
             }
             
@@ -901,7 +901,7 @@ FastZetta:
             code_end = answer.find("```", code_start)
             code = answer[code_start:code_end].strip()
 
-            with open("AI-module.py", "w", "utf-8") as f:
+            with open("AI-module.py", "w", encoding="utf-8") as f:
                 f.write(code)
 
             await message.client.send_file(
@@ -915,7 +915,7 @@ FastZetta:
         except (TypeError, IndexError, ValueError) as e:
             logging.warning(f"Не удалось извлечь код из ```python ... ``` блока. Отправка полного ответа как файл. Ошибка: {e}")
             try:
-                with open("AI-module.txt", "w", "utf-8") as f:
+                with open("AI-module.txt", "w", encoding="utf-8") as f:
                     f.write(answer)
                 await message.client.send_file(message.chat_id, "AI-module.txt", caption="⚠️ <b>Не удалось найти блок кода. Отправляю весь ответ в виде текстового файла.</b>")
                 os.remove("AI-module.txt")
@@ -1016,13 +1016,10 @@ FastZetta:
         """
         - Информация об обновлении✅
         """
-        await message.edit('''<b>Обновление 13.0:
+        await message.edit('''<b>Обновление 14.2:
 Изменения:
-- Добавлена память (контекст) для FastZetta. Теперь она может поддерживать диалог. Включить можно в .zettacfg
-- Добавлена команда .fastclear для очистки памяти FastZetta.
-- Система друзей для FastZetta и режима чата.
-- В команду .mode добавлены новые режимы: random (случайно выбирать сообщение для ответа) и friends (ответы только друзьям и вам).
-- Общая стабильность и исправление мелких ошибок.
+- Исправлена отправка кода через файл для AI create.
+- Исправлена СИЛЬНАЯ ошибка, вы не могли выбрать ни одну другую модель кроме гемини. Исправили.
 
 советуем команду .moduleinfo для подробной информации о модуле.
 
