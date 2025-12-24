@@ -91,7 +91,7 @@ class AIModule(loader.Module):
     """
 🧠 Модуль Zetta - AI Models
 >> Часть экосистемы Zetta - AI models <<
-🌒 Version: 14.2 | fastZetta Beta 2 | Fix code send and fix SELECT MODEL
+🌒 Version: 14.3 | fastZetta Beta 2 | Fix code send and fix SELECT MODEL
 Основанно на базе инструментов API - @OnlySq
 
 📍Описание:
@@ -448,7 +448,7 @@ FastZetta:
                     logging.error(f"Ошибка при запросе к API для fastzetta или чата с историей: {e}")
                     return None
                 else:
-                    await message.edit(f"<b>У провайдера ... неполадки. \n\nПровайдер: OnlySq in Telegram </b>")
+                    await message.edit(f"<b>У провайдера ... неполадки. \n\nПровайдер: Zetta-OnlySq </b>")
                     return None
                     
     @loader.unrestricted
@@ -1016,7 +1016,7 @@ FastZetta:
         """
         - Информация об обновлении✅
         """
-        await message.edit('''<b>Обновление 14.2:
+        await message.edit('''<b>Обновление 14.3:
 Изменения:
 - Исправлена отправка кода через файл для AI create.
 - Исправлена СИЛЬНАЯ ошибка, вы не могли выбрать ни одну другую модель кроме гемини. Исправили.
