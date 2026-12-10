@@ -23,7 +23,7 @@ The project channel passed **200 subscribers**. As people in the Hikka community
 
 ## Teaching models about Hikka
 
-The models I had access to struggled with Hikka's API. I gathered and maintained the reference material myself, split it into sections, and gave each model pass a different part of the documentation. Each pass could build on the previous answer without having to fit the entire reference into a single prompt.
+The models I had access to struggled to write modules using the Hikka library. I gathered and maintained the reference material myself, split it into sections, and gave each model pass a different part of the documentation. Each pass could build on the previous answer without having to fit the entire reference into a single prompt.
 
 - **`.aisup`** used up to four passes to answer questions about Hikka.
 - **`.aicreate`** drafted a module, ran two model review passes, and returned the extracted Python code as a `.py` file in Telegram. The workflow could produce small modules such as a calculator or a message animation.
